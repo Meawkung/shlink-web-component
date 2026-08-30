@@ -103,7 +103,7 @@ export const ShortUrlsFilteringBar: FC<ShortUrlsFilteringBarProps> = ({
             </div>
             <div className={clsx('grid lg:flex gap-x-2 gap-y-4', { 'grid-cols-2': supportsFilterByExcludedTags })}>
               <TagsSearchDropdown
-                title="Filter by tag"
+                title="กรองตามแท็ก"
                 prefix="With"
                 tags={tagsList.tags}
                 selectedTags={tags}
@@ -114,7 +114,7 @@ export const ShortUrlsFilteringBar: FC<ShortUrlsFilteringBarProps> = ({
               />
               {supportsFilterByExcludedTags && (
                 <TagsSearchDropdown
-                  title="Filter by excluded tag"
+                  title="กรองแท็กที่ไม่ต้องการ"
                   prefix="Without"
                   tags={tagsList.tags}
                   selectedTags={excludeTags}

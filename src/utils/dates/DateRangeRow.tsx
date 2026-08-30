@@ -19,7 +19,7 @@ export const DateRangeRow: FC<DateRangeRowProps> = ({
   <div className="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-4">
     <div className="flex flex-col">
       <LabelledDateInput
-        label="Since"
+        label="ตั้งแต่วันที่"
         value={startDate}
         maxDate={endDate ?? undefined}
         disabled={disabled}
@@ -28,7 +28,7 @@ export const DateRangeRow: FC<DateRangeRowProps> = ({
     </div>
     <div className="flex flex-col">
       <LabelledDateInput
-        label="Until"
+        label="ถึงวันที่"
         value={endDate}
         minDate={startDate ?? undefined}
         disabled={disabled}

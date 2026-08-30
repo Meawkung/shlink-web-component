@@ -25,6 +25,7 @@ export type TagFilteringMode = 'startsWith' | 'includes';
 export type ShortUrlCreationSettings = {
   tagFilteringMode?: TagFilteringMode;
   forwardQuery?: boolean;
+  defaultTags?: string[];
 };
 
 export type VisitsSettings = {

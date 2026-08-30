@@ -27,8 +27,26 @@ const initialState: ShortUrlCreation = {
 
 export const createShortUrlThunk = createAsyncThunk(
   `${REDUCER_PREFIX}/createShortUrl`,
-  ({ apiClientFactory, ...data }: WithApiClient<ShlinkCreateShortUrlData>): Promise<ShlinkShortUrl> =>
-    apiClientFactory().createShortUrl(data),
+  async ({ apiClientFactory, ...data }: WithApiClient<ShlinkCreateShortUrlData>): Promise<ShlinkShortUrl> => {
+    let finalTags = data.tags ? [...data.tags] : [];
+    try {
+      const res = await fetch('/servers.json');
+      const json = await res.json();
+      if (Array.isArray(json) && json[0]?.defaultTag) {
+        const defaultTag = json[0].defaultTag;
+        if (!finalTags.includes(defaultTag)) {
+          finalTags = [defaultTag, ...finalTags];
+        }
+      }
+    } catch {
+      // Fallback silently if fetch fails
+    }
+
+    return apiClientFactory().createShortUrl({
+      ...data,
+      tags: finalTags,
+    });
+  },
 );
 
 const { reducer, actions } = createSlice({

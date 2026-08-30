@@ -14,7 +14,7 @@ export const TagVisitsHeader = ({ tagVisits, colorGenerator }: TagVisitsHeaderPr
   const { visits = [], tag = tagFromPath } = tagVisits.status === 'loaded' ? tagVisits : {};
   const visitsStatsTitle = (
     <span className="flex items-center justify-center">
-      <span className="mr-2">Visits for</span>
+      <span className="mr-2">สถิติการเข้าชมสำหรับแท็ก</span>
       <Tag text={tag} colorGenerator={colorGenerator} />
     </span>
   );

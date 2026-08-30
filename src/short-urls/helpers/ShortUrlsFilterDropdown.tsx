@@ -27,17 +27,17 @@ export const ShortUrlsFilterDropdown = ({ onChange, selected = {} }: ShortUrlsFi
 
   return (
     <Dropdown
-      buttonContent={<span>More{amount > 0 ? <b> ({amount})</b> : ''}</span>}
+      buttonContent={<span>ตัวกรองเพิ่มเติม{amount > 0 ? <b> ({amount})</b> : ''}</span>}
       buttonClassName="w-full"
       menuAlignment="right"
     >
-      <Dropdown.Title>Visits:</Dropdown.Title>
+      <Dropdown.Title>สถิติการเข้าชม:</Dropdown.Title>
       <Dropdown.Item selected={excludeBots} onClick={() => toggleFilter('excludeBots')}>
         Ignore visits from bots
       </Dropdown.Item>
 
       <Dropdown.Separator />
-      <Dropdown.Title>Short URLs:</Dropdown.Title>
+      <Dropdown.Title>ลิงก์ย่อ:</Dropdown.Title>
       <Dropdown.Item selected={excludeMaxVisitsReached} onClick={() => toggleFilter('excludeMaxVisitsReached')}>
         Exclude with visits reached
       </Dropdown.Item>

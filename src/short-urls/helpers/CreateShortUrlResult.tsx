@@ -29,7 +29,7 @@ export const CreateShortUrlResult: FC<CreateShortUrlResultProps> = ({
             <CloseButton onClick={resetCreateShortUrl} />
           </div>
         )}
-        <ShlinkApiError errorData={creation.error} fallbackMessage="An error occurred while creating the URL :(" />
+        <ShlinkApiError errorData={creation.error} fallbackMessage="เกิดข้อผิดพลาดในการสร้างลิงก์ :(" />
       </Result>
     );
   }
@@ -49,7 +49,7 @@ export const CreateShortUrlResult: FC<CreateShortUrlResultProps> = ({
       )}
       <div className="flex items-center justify-center gap-1">
         <span>
-          <b>Great!</b> The short URL is <b>{shortUrl}</b>
+          <b>สำเร็จ!</b> ลิงก์ย่อของคุณคือ <b>{shortUrl}</b>
         </span>
         <CopyToClipboardButton text={shortUrl} />
       </div>

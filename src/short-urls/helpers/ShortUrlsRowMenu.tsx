@@ -50,7 +50,7 @@ export const ShortUrlsRowMenu: FC<ShortUrlsRowMenuProps> = ({ shortUrl }) => {
     <>
       <RowDropdown menuAlignment="right">
         <RowDropdown.Item to={buildUrlDetailLink('visits')} className="gap-1.5">
-          <FontAwesomeIcon icon={pieChartIcon} /> Visit stats
+          <FontAwesomeIcon icon={pieChartIcon} /> สถิติการเข้าชม
         </RowDropdown.Item>
         {visitsComparison && (
           <>
@@ -64,7 +64,7 @@ export const ShortUrlsRowMenu: FC<ShortUrlsRowMenuProps> = ({ shortUrl }) => {
                 })
               }
             >
-              <FontAwesomeIcon icon={lineChartIcon} /> Compare visits
+              <FontAwesomeIcon icon={lineChartIcon} /> เปรียบเทียบการเข้าชม
             </RowDropdown.Item>
 
             <RowDropdown.Separator />
@@ -72,15 +72,15 @@ export const ShortUrlsRowMenu: FC<ShortUrlsRowMenuProps> = ({ shortUrl }) => {
         )}
 
         <RowDropdown.Item to={buildUrlDetailLink('edit')} className="gap-1.5">
-          <FontAwesomeIcon icon={editIcon} /> Edit short URL
+          <FontAwesomeIcon icon={editIcon} /> แก้ไขลิงก์ย่อ
         </RowDropdown.Item>
 
         <RowDropdown.Item to={buildUrlDetailLink('redirect-rules')} className="gap-1.5">
-          <FontAwesomeIcon icon={rulesIcon} /> Manage redirect rules
+          <FontAwesomeIcon icon={rulesIcon} /> จัดการกฎเปลี่ยนเส้นทาง
         </RowDropdown.Item>
 
         <RowDropdown.Item onClick={openQrCodeModal} className="gap-1.5">
-          <FontAwesomeIcon icon={qrIcon} /> QR code
+          <FontAwesomeIcon icon={qrIcon} /> คิวอาร์โค้ด
         </RowDropdown.Item>
 
         <RowDropdown.Separator />
@@ -89,7 +89,7 @@ export const ShortUrlsRowMenu: FC<ShortUrlsRowMenuProps> = ({ shortUrl }) => {
           className="[&]:text-danger gap-1.5"
           onClick={confirmDeletions ? openDeleteModal : doDeleteShortUrl}
         >
-          <FontAwesomeIcon icon={deleteIcon} /> Delete short URL
+          <FontAwesomeIcon icon={deleteIcon} /> ลบลิงก์ย่อ
         </RowDropdown.Item>
       </RowDropdown>
 

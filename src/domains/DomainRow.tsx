@@ -16,7 +16,7 @@ interface DomainRowProps {
 
 const Nr: FC<{ fallback?: string | null }> = ({ fallback }) => (
   <span className="text-gray-500 dark:text-gray-400">
-    {!fallback && <small>No redirect</small>}
+    {!fallback && <small>ไม่มีการเปลี่ยนเส้นทาง</small>}
     {fallback && (
       <>
         {fallback} <small>(as fallback)</small>
@@ -34,7 +34,7 @@ const DefaultDomain: FC = () => {
         className="text-lm-brand dark:text-dm-brand"
         data-testid="default-domain-icon"
       />
-      <Tooltip {...tooltip}>Default domain</Tooltip>
+      <Tooltip {...tooltip}>โดเมนหลัก (Default)</Tooltip>
     </>
   );
 };

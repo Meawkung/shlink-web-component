@@ -44,7 +44,7 @@ const EditTagModalBase: FC<EditTagModalProps> = ({ tag, onClose, isOpen, ColorGe
         <Input
           className="grow [&]:rounded-l-none"
           value={newTagName}
-          placeholder="Tag"
+          placeholder="ชื่อแท็ก"
           required
           onChange={({ target }) => setNewTagName(target.value)}
         />

@@ -130,7 +130,7 @@ export const VisitsTable = ({ visits, selectedVisits = [], setSelectedVisits }: 
       // Adding a bottom padding to work around the fact that it's not possible to set border radius in internal table
       // elements, and we can also not hide the overflow of the table itself because then sticky elements get hidden
       bodyClassName="[&]:p-0 [&]:pb-1"
-      title="Visits list"
+      title="รายการการเข้าชม (Visits)"
     >
       <Table
         responsive={false}
@@ -163,55 +163,55 @@ export const VisitsTable = ({ visits, selectedVisits = [], setSelectedVisits }: 
               )}
               {columns.date && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('date')}>
-                  Date
+                  วันที่/เวลา
                   {renderOrderIcon('date')}
                 </Table.Cell>
               )}
               {columns.country && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('country')}>
-                  Country
+                  ประเทศ
                   {renderOrderIcon('country')}
                 </Table.Cell>
               )}
               {columns.region && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('region')}>
-                  Region
+                  ภูมิภาค
                   {renderOrderIcon('region')}
                 </Table.Cell>
               )}
               {columns.city && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('city')}>
-                  City
+                  เมือง
                   {renderOrderIcon('city')}
                 </Table.Cell>
               )}
               {columns.userAgent && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('userAgent')}>
-                  User agent
+                  User Agent
                   {renderOrderIcon('userAgent')}
                 </Table.Cell>
               )}
               {columns.browser && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('browser')}>
-                  Browser
+                  เบราว์เซอร์
                   {renderOrderIcon('browser')}
                 </Table.Cell>
               )}
               {columns.browser && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('os')}>
-                  OS
+                  ระบบปฏิบัติการ
                   {renderOrderIcon('os')}
                 </Table.Cell>
               )}
               {columns.referer && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('referer')}>
-                  Referrer
+                  แหล่งที่มา (Referrer)
                   {renderOrderIcon('referer')}
                 </Table.Cell>
               )}
               {showVisitedUrl && (
                 <Table.Cell className={headerCellsClass} onClick={() => orderByColumn('visitedUrl')}>
-                  Visited URL
+                  ลิงก์ที่เข้าชม
                   {renderOrderIcon('visitedUrl')}
                 </Table.Cell>
               )}
@@ -246,7 +246,7 @@ export const VisitsTable = ({ visits, selectedVisits = [], setSelectedVisits }: 
         {!hasVisits && (
           <Table.Row>
             <Table.Cell colSpan={fullSizeColSpan} className="text-center">
-              There are no visits matching current filter
+              ไม่มีรายการเข้าชมที่ตรงกับตัวกรองปัจจุบัน
             </Table.Cell>
           </Table.Row>
         )}

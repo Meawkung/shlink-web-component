@@ -62,7 +62,7 @@ export const TagsTable: FC<TagsTableProps> = ({ sortedTags, orderByColumn, curre
         {currentPage.length === 0 && (
           <Table.Row>
             <Table.Cell colSpan={4} className="text-center">
-              No tags found
+              ไม่พบรายการแท็ก
             </Table.Cell>
           </Table.Row>
         )}

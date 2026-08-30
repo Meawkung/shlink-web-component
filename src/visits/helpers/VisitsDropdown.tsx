@@ -36,7 +36,7 @@ export const VisitsDropdown = ({
   );
 
   return (
-    <Dropdown buttonDisabled={disabled} buttonContent="More" buttonClassName="w-full" menuAlignment="right">
+    <Dropdown buttonDisabled={disabled} buttonContent="ตัวกรองเพิ่มเติม" buttonClassName="w-full" menuAlignment="right">
       {withPrevInterval && (
         <>
           <Dropdown.Item selected={loadPrevInterval} onClick={onPrevIntervalClick}>
@@ -46,7 +46,7 @@ export const VisitsDropdown = ({
         </>
       )}
 
-      <Dropdown.Title>Bots:</Dropdown.Title>
+      <Dropdown.Title>บอท/Crawler:</Dropdown.Title>
       <Dropdown.Item selected={excludeBots} onClick={onBotsClick}>
         Exclude potential bots
       </Dropdown.Item>
@@ -54,10 +54,10 @@ export const VisitsDropdown = ({
       {isOrphanVisits && (
         <>
           <Dropdown.Separator />
-          <Dropdown.Title>Orphan visits type:</Dropdown.Title>
-          <Dropdown.Item {...propsForOrphanVisitsTypeItem('base_url')}>Base URL</Dropdown.Item>
-          <Dropdown.Item {...propsForOrphanVisitsTypeItem('invalid_short_url')}>Invalid short URL</Dropdown.Item>
-          <Dropdown.Item {...propsForOrphanVisitsTypeItem('regular_404')}>Regular 404</Dropdown.Item>
+          <Dropdown.Title>ประเภทการเข้าชมที่ไม่ถูกต้อง:</Dropdown.Title>
+          <Dropdown.Item {...propsForOrphanVisitsTypeItem('base_url')}>หน้าแรก (Base URL)</Dropdown.Item>
+          <Dropdown.Item {...propsForOrphanVisitsTypeItem('invalid_short_url')}>รหัสย่อไม่ถูกต้อง</Dropdown.Item>
+          <Dropdown.Item {...propsForOrphanVisitsTypeItem('regular_404')}>หน้าไม่พบ (404 ทั่วไป)</Dropdown.Item>
         </>
       )}
 
@@ -70,7 +70,7 @@ export const VisitsDropdown = ({
         }
         onClick={() => onChange({ excludeBots: undefined, loadPrevInterval: undefined, orphanVisitsType: undefined })}
       >
-        <i>Reset to defaults</i>
+        <i>รีเซ็ตเป็นค่าเริ่มต้น</i>
       </Dropdown.Item>
     </Dropdown>
   );

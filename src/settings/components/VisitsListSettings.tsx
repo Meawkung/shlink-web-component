@@ -15,15 +15,15 @@ export type VisitsListSettingsProps = {
 
 export const visitsListColumns = {
   potentialBot: 'Potential bot',
-  date: 'Date',
-  country: 'Country',
-  region: 'Region',
-  city: 'City',
-  browser: 'Browser',
-  os: 'OS',
-  userAgent: 'User agent',
-  referer: 'Referrer',
-  visitedUrl: 'Visited URL',
+  date: 'วันที่/เวลา',
+  country: 'ประเทศ',
+  region: 'ภูมิภาค',
+  city: 'เมือง',
+  browser: 'เบราว์เซอร์',
+  os: 'ระบบปฏิบัติการ (OS)',
+  userAgent: 'User Agent',
+  referer: 'แหล่งที่มา (Referrer)',
+  visitedUrl: 'URL ที่ถูกเข้าชม',
 } as const satisfies Record<VisitsColumn, string>;
 
 // Columns that exclude other columns
@@ -63,7 +63,7 @@ export const VisitsListSettings: FC<VisitsListSettingsProps> = ({ onChange }) =>
 
   return (
     <SimpleCard title="Visits list">
-      <p className="mb-2">Columns to show in visits table:</p>
+      <p className="mb-2">คอลัมน์ที่จะแสดงในตารางสถิติ:</p>
       <ul className="flex flex-col gap-y-1">
         {(Object.entries(visitsListColumns) as [VisitsColumn, string][]).map(([column, name]) => (
           <li key={column}>

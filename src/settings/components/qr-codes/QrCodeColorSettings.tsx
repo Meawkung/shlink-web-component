@@ -15,9 +15,9 @@ export const QrCodeColorSettings: FC<QrCodeColorSettingsProps> = ({ onChange, cl
   const { color, bgColor } = qrCodesSettings;
 
   return (
-    <SimpleCard title="Colors" className={className} bodyClassName="flex flex-col gap-4">
+    <SimpleCard title="สีของ QR Code" className={className} bodyClassName="flex flex-col gap-4">
       <LabelledInput
-        label="Default color:"
+        label="สีของโค้ดเริ่มต้น:"
         helpText={
           <>
             QR codes will initially use <b data-testid="color">{color}</b> color.
@@ -30,7 +30,7 @@ export const QrCodeColorSettings: FC<QrCodeColorSettingsProps> = ({ onChange, cl
       />
 
       <LabelledInput
-        label="Default background color:"
+        label="สีพื้นหลังเริ่มต้น:"
         helpText={
           <>
             QR codes will initially use <b data-testid="bg-color">{bgColor}</b> background color.

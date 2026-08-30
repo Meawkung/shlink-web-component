@@ -1,6 +1,6 @@
 import { useParsedQuery } from '@shlinkio/shlink-frontend-kit';
 import type { FC } from 'react';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { ShlinkCreateShortUrlData } from '../api-contract';
 import { useSetting } from '../settings';
 import { CreateShortUrlResult } from './helpers/CreateShortUrlResult';
@@ -15,10 +15,30 @@ export const CreateShortUrl: FC<CreateShortUrlProps> = ({ basicMode = false }) =
   const { createShortUrl, shortUrlCreation, resetCreateShortUrl } = useUrlCreation();
   const shortUrlCreationSettings = useSetting('shortUrlCreation');
   const { 'long-url': longUrlFromQuery = '' } = useParsedQuery<{ 'long-url'?: string }>();
+  const [autoTag, setAutoTag] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    fetch('/servers.json')
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data) && data[0]?.defaultTag) {
+          setAutoTag(data[0].defaultTag);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const defaultTags = useMemo(() => {
+    if (shortUrlCreationSettings?.defaultTags && shortUrlCreationSettings.defaultTags.length > 0) {
+      return shortUrlCreationSettings.defaultTags;
+    }
+    return autoTag ? [autoTag] : [];
+  }, [shortUrlCreationSettings?.defaultTags, autoTag]);
+
   const initialState = useMemo(
     (): ShlinkCreateShortUrlData => ({
       longUrl: longUrlFromQuery,
-      tags: [],
+      tags: defaultTags,
       customSlug: '',
       title: undefined,
       shortCodeLength: undefined,
@@ -29,7 +49,7 @@ export const CreateShortUrl: FC<CreateShortUrlProps> = ({ basicMode = false }) =
       findIfExists: false,
       forwardQuery: shortUrlCreationSettings?.forwardQuery ?? true,
     }),
-    [longUrlFromQuery, shortUrlCreationSettings?.forwardQuery],
+    [longUrlFromQuery, defaultTags, shortUrlCreationSettings?.forwardQuery],
   );
 
   return (
@@ -40,7 +60,11 @@ export const CreateShortUrl: FC<CreateShortUrlProps> = ({ basicMode = false }) =
         basicMode={basicMode}
         onSave={async (data) => {
           resetCreateShortUrl();
-          return createShortUrl(data as ShlinkCreateShortUrlData);
+          const finalData = {
+            ...data,
+            tags: data.tags && data.tags.length > 0 ? data.tags : defaultTags,
+          };
+          return createShortUrl(finalData as ShlinkCreateShortUrlData);
         }}
       />
       <CreateShortUrlResult

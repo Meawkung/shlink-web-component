@@ -59,11 +59,11 @@ export const ShlinkWebSettings: FC<ShlinkWebSettingsProps> = ({
   return (
     <SettingsProvider value={settings}>
       <NavPills className="mb-4 sticky top-(--header-height) z-2">
-        <NavPills.Pill to="../general">General</NavPills.Pill>
-        <NavPills.Pill to="../short-urls">Short URLs</NavPills.Pill>
-        <NavPills.Pill to="../visits">Visits</NavPills.Pill>
-        <NavPills.Pill to="../tags">Tags</NavPills.Pill>
-        <NavPills.Pill to="../qr-codes">QR codes</NavPills.Pill>
+        <NavPills.Pill to="../general">ทั่วไป</NavPills.Pill>
+        <NavPills.Pill to="../short-urls">ลิงก์ย่อ</NavPills.Pill>
+        <NavPills.Pill to="../visits">สถิติการเข้าชม</NavPills.Pill>
+        <NavPills.Pill to="../tags">แท็ก</NavPills.Pill>
+        <NavPills.Pill to="../qr-codes">คิวอาร์โค้ด</NavPills.Pill>
       </NavPills>
 
       <Routes>

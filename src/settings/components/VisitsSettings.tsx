@@ -52,7 +52,7 @@ export const VisitsSettings: FC<VisitsSettingsProps> = ({ onChange }) => {
       </LabelledToggle>
 
       <div className="flex flex-col">
-        <Label className="mb-1.5">Default interval to load on visits sections:</Label>
+        <Label className="mb-1.5">ช่วงเวลาเริ่มต้นสำหรับโหลดสถิติการเข้าชม:</Label>
         <DateIntervalSelector
           allText="All visits"
           active={currentDefaultInterval(visitsSettings)}

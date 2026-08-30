@@ -22,13 +22,13 @@ export type StrictDateRange = {
 export const ALL = 'all';
 
 const INTERVAL_TO_STRING_MAP: Record<DateInterval, string | undefined> = {
-  today: 'Today',
-  yesterday: 'Yesterday',
-  last7Days: 'Last 7 days',
-  last30Days: 'Last 30 days',
-  last90Days: 'Last 90 days',
-  last180Days: 'Last 180 days',
-  last365Days: 'Last 365 days',
+  today: 'วันนี้ (Today)',
+  yesterday: 'เมื่อวานนี้ (Yesterday)',
+  last7Days: '7 วันล่าสุด (Last 7 days)',
+  last30Days: '30 วันล่าสุด (Last 30 days)',
+  last90Days: '90 วันล่าสุด (Last 90 days)',
+  last180Days: '180 วันล่าสุด (Last 180 days)',
+  last365Days: '365 วันล่าสุด (Last 365 days)',
   [ALL]: undefined,
 } as const;
 

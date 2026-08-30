@@ -60,11 +60,11 @@ type VisitsNavLinkOptions = {
 };
 
 const sections = {
-  byTime: { title: 'By time', subPath: 'by-time', icon: faCalendarAlt },
-  byContext: { title: 'By context', subPath: 'by-context', icon: faChartPie },
-  byLocation: { title: 'By location', subPath: 'by-location', icon: faMapMarkedAlt },
-  list: { title: 'List', subPath: 'list', icon: faList },
-  options: { title: 'Options', subPath: 'options', icon: faGears, shouldRender: ({ deletion }) => !!deletion },
+  byTime: { title: 'ตามช่วงเวลา', subPath: 'by-time', icon: faCalendarAlt },
+  byContext: { title: 'ตามอุปกรณ์/เบราว์เซอร์', subPath: 'by-context', icon: faChartPie },
+  byLocation: { title: 'ตามตำแหน่งที่ตั้ง', subPath: 'by-location', icon: faMapMarkedAlt },
+  list: { title: 'รายการคลิก', subPath: 'list', icon: faList },
+  options: { title: 'ตัวเลือกจัดการ', subPath: 'options', icon: faGears, shouldRender: ({ deletion }) => !!deletion },
 } as const satisfies Record<string, VisitsNavLinkOptions>;
 
 Object.freeze(sections);
@@ -213,7 +213,7 @@ export const VisitsStats: FC<VisitsStatsProps> = (props) => {
             <DateRangeSelector
               disabled={loading}
               dateRangeOrInterval={activeInterval ?? dateRange ?? currentFallbackInterval}
-              defaultText="All visits"
+              defaultText="การเข้าชมทั้งหมด"
               onDatesChange={setDates}
             />
           </div>
@@ -252,7 +252,7 @@ export const VisitsStats: FC<VisitsStatsProps> = (props) => {
                 className="max-lg:w-full"
                 onClick={() => setSelectedVisits([])}
               >
-                Clear selection {highlightedVisits.length > 0 && <>({formatNumber(highlightedVisits.length)})</>}
+                ล้างการเลือก {highlightedVisits.length > 0 && <>({formatNumber(highlightedVisits.length)})</>}
               </Button>
             </>
           )}
@@ -303,31 +303,31 @@ export const VisitsStats: FC<VisitsStatsProps> = (props) => {
                         'xl:grid-cols-3': !isOrphanVisits,
                       })}
                     >
-                      <DoughnutChartCard title="Operating systems" stats={os} prevStats={processedPrevStats.os} />
-                      <DoughnutChartCard title="Browsers" stats={browsers} prevStats={processedPrevStats.browsers} />
+                      <DoughnutChartCard title="ระบบปฏิบัติการ (OS)" stats={os} prevStats={processedPrevStats.os} />
+                      <DoughnutChartCard title="เบราว์เซอร์ (Browsers)" stats={browsers} prevStats={processedPrevStats.browsers} />
                       <SortableBarChartCard
-                        title="Referrers"
+                        title="แหล่งที่มา (Referrers)"
                         withPagination={false}
                         stats={referrers}
                         prevStats={processedPrevStats.referrers}
                         highlightedStats={highlightedVisitsToStats(highlightedVisits, 'referer')}
                         highlightedLabel={highlightedLabel}
                         sortingItems={{
-                          name: 'Referrer name',
-                          amount: 'Visits amount',
+                          name: 'ชื่อแหล่งที่มา',
+                          amount: 'จำนวนคลิก',
                         }}
                         onClick={(value) => highlightVisitsForProp('referer', value)}
                       />
                       {isOrphanVisits && (
                         <SortableBarChartCard
-                          title="Visited URLs"
+                          title="URL ที่ถูกเข้าชม"
                           stats={visitedUrls}
                           prevStats={processedPrevStats.visitedUrls}
                           highlightedStats={highlightedVisitsToStats(highlightedVisits, 'visitedUrl')}
                           highlightedLabel={highlightedLabel}
                           sortingItems={{
                             visitedUrl: 'Visited URL',
-                            amount: 'Visits amount',
+                            amount: 'จำนวนคลิก',
                           }}
                           onClick={(value) => highlightVisitsForProp('visitedUrl', value)}
                         />
@@ -344,19 +344,19 @@ export const VisitsStats: FC<VisitsStatsProps> = (props) => {
                   <VisitsSectionWithFallback showFallback={visits.length === 0}>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                       <SortableBarChartCard
-                        title="Countries"
+                        title="ประเทศ (Countries)"
                         stats={countries}
                         prevStats={processedPrevStats.countries}
                         highlightedStats={highlightedVisitsToStats(highlightedVisits, 'country')}
                         highlightedLabel={highlightedLabel}
                         sortingItems={{
-                          name: 'Country name',
-                          amount: 'Visits amount',
+                          name: 'ชื่อประเทศ',
+                          amount: 'จำนวนคลิก',
                         }}
                         onClick={(value) => highlightVisitsForProp('country', value)}
                       />
                       <SortableBarChartCard
-                        title="Cities"
+                        title="เมือง (Cities)"
                         stats={cities}
                         prevStats={processedPrevStats.cities}
                         highlightedStats={highlightedVisitsToStats(highlightedVisits, 'city')}
@@ -367,8 +367,8 @@ export const VisitsStats: FC<VisitsStatsProps> = (props) => {
                           )
                         }
                         sortingItems={{
-                          name: 'City name',
-                          amount: 'Visits amount',
+                          name: 'ชื่อเมือง',
+                          amount: 'จำนวนคลิก',
                         }}
                         onClick={(value) => highlightVisitsForProp('city', value)}
                       />

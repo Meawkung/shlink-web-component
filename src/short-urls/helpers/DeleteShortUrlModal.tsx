@@ -33,9 +33,9 @@ export const DeleteShortUrlModal = ({ shortUrl, onClose, isOpen }: DeleteShortUr
   return (
     <CardModal
       open={isOpen}
-      title="Delete short URL"
+      title="ลบลิงก์ย่อ"
       variant="danger"
-      confirmText={deleting ? 'Deleting...' : 'Delete'}
+      confirmText={deleting ? 'กำลังลบ...' : 'ลบ'}
       confirmDisabled={inputValue !== DELETION_PATTERN || deleting}
       onConfirm={handleDeleteUrl}
       onClose={close}
@@ -45,7 +45,7 @@ export const DeleteShortUrlModal = ({ shortUrl, onClose, isOpen }: DeleteShortUr
         <p>
           <b className="text-danger">Caution!</b> You are about to delete a short URL.
         </p>
-        <p>This action cannot be undone. Once you have deleted it, all the visits stats will be lost.</p>
+        <p>การกระทำนี้ไม่สามารถย้อนกลับได้ Once you have deleted it, all the visits stats will be lost.</p>
 
         <LabelledInput
           label={

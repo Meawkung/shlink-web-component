@@ -40,7 +40,7 @@ export const ShortUrlVisitsHeader = ({ shortUrl, loading, shortUrlVisits }: Shor
     <VisitsHeader
       title={
         <>
-          Visits for <ExternalLink href={shortLink} />
+          สถิติการเข้าชมสำหรับลิงก์ <ExternalLink href={shortLink} />
         </>
       }
       visits={visits}

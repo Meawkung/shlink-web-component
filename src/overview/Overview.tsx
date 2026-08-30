@@ -65,39 +65,39 @@ export const Overview = boundToMercureHub(
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
           <VisitsHighlightCard
-            title="Visits"
+            title="จำนวนการเข้าชม"
             link={`${routesPrefix}/non-orphan-visits`}
             excludeBots={visits?.excludeBots ?? false}
             loading={loadingVisits}
             visitsSummary={nonOrphanVisits}
           />
           <VisitsHighlightCard
-            title="Orphan visits"
+            title="การเข้าชมลิงก์ที่ไม่มีอยู่จริง"
             link={`${routesPrefix}/orphan-visits`}
             excludeBots={visits?.excludeBots ?? false}
             loading={loadingVisits}
             visitsSummary={orphanVisits}
           />
-          <HighlightCard title="Short URLs" link={`${routesPrefix}/list-short-urls/1`}>
+          <HighlightCard title="ลิงก์ย่อทั้งหมด" link={`${routesPrefix}/list-short-urls/1`}>
             {shortUrlsList.status === 'loading' && 'Loading...'}
             {shortUrlsList.status === 'loaded' && formatNumber(shortUrlsList.shortUrls.pagination.totalItems)}
           </HighlightCard>
-          <HighlightCard title="Tags" link={`${routesPrefix}/manage-tags`}>
+          <HighlightCard title="แท็กทั้งหมด" link={`${routesPrefix}/manage-tags`}>
             {loadingTags ? 'Loading...' : formatNumber(tagsList.tags.length)}
           </HighlightCard>
         </div>
 
         <OverviewCard
-          title="Create a short URL"
-          titleLinkText="Advanced options"
+          title="สร้างลิงก์ย่อ"
+          titleLinkText="ตัวเลือกขั้นสูง"
           titleLink={`${routesPrefix}/create-short-url`}
         >
           <CreateShortUrl basicMode />
         </OverviewCard>
 
         <OverviewCard
-          title="Recently created URLs"
-          titleLinkText="See all"
+          title="ลิงก์ย่อที่สร้างล่าสุด"
+          titleLinkText="ดูทั้งหมด"
           titleLink={`${routesPrefix}/list-short-urls/1`}
         >
           <ShortUrlsTable

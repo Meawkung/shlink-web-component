@@ -35,7 +35,7 @@ const ShortUrlsTableBody: FC<ShortUrlsTableBodyProps> = ({ shortUrlsList, onTagC
   }
 
   if (status !== 'loaded' || shortUrlsList.shortUrls.data.length === 0) {
-    return <FullRow>No results found</FullRow>;
+    return <FullRow>ไม่พบรายการที่ค้นหา</FullRow>;
   }
 
   return shortUrlsList.shortUrls.data.map((shortUrl) => (
@@ -68,10 +68,10 @@ export const ShortUrlsTable: FC<ShortUrlsTableProps> = ({
             </UnstyledButton>
             &nbsp;&nbsp;/&nbsp;&nbsp;
             <UnstyledButton className={clsx('p-0', columnsClasses)} onClick={orderByColumn?.('longUrl')}>
-              <span className="whitespace-nowrap">Long URL</span> {renderOrderIcon?.('longUrl')}
+              <span className="whitespace-nowrap">ลิงก์ต้นทาง</span> {renderOrderIcon?.('longUrl')}
             </UnstyledButton>
           </Table.Cell>
-          <Table.Cell>Tags</Table.Cell>
+          <Table.Cell>แท็ก</Table.Cell>
           <Table.Cell className={columnsClasses} onClick={orderByColumn?.('visits')}>
             <span className="whitespace-nowrap">Visits {renderOrderIcon?.('visits')}</span>
           </Table.Cell>

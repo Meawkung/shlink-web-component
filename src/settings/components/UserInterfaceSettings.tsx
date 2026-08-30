@@ -24,7 +24,7 @@ export const UserInterfaceSettings: FC<UserInterfaceProps> = ({ onChange, _match
         checked={currentTheme === 'dark'}
         onChange={(useDarkTheme) => onChange({ ...ui, theme: useDarkTheme ? 'dark' : 'light' })}
       >
-        Use dark theme.
+        ใช้ธีมมืด (Dark theme)
       </LabelledToggle>
       <FontAwesomeIcon icon={currentTheme === 'dark' ? faMoon : faSun} />
     </SimpleCard>

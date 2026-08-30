@@ -12,7 +12,7 @@ export const Tags: FC<TagsProps> = ({ tags, onTagClick, colorGenerator }) => {
   if (tags.length === 0) {
     return (
       <i className="whitespace-nowrap">
-        <small>No tags</small>
+        <small>ไม่มีแท็ก</small>
       </i>
     );
   }

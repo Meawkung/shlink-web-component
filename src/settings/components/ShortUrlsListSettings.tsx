@@ -10,11 +10,11 @@ export type ShortUrlsListSettingsProps = {
 };
 
 const SHORT_URLS_ORDERABLE_FIELDS = {
-  dateCreated: 'Created at',
-  shortCode: 'Short URL',
-  longUrl: 'Long URL',
-  title: 'Title',
-  visits: 'Visits',
+  dateCreated: 'วันที่สร้าง (Created at)',
+  shortCode: 'ลิงก์ย่อ (Short URL)',
+  longUrl: 'ลิงก์ต้นทาง (Long URL)',
+  title: 'ชื่อกำกับ (Title)',
+  visits: 'จำนวนคลิก (Visits)',
 };
 
 export const ShortUrlsListSettings: FC<ShortUrlsListSettingsProps> = ({ onChange, defaultOrdering }) => {
@@ -32,10 +32,10 @@ export const ShortUrlsListSettings: FC<ShortUrlsListSettingsProps> = ({ onChange
           </>
         }
       >
-        Request confirmation before deleting a short URL.
+        ขอการยืนยันก่อนลบลิงก์ย่อเสมอ
       </LabelledToggle>
       <div className="flex flex-col gap-1.5">
-        <Label>Default ordering for short URLs list:</Label>
+        <Label>การเรียงลำดับเริ่มต้นสำหรับรายการลิงก์ย่อ:</Label>
         <OrderingDropdown
           buttonClassName="w-full"
           items={SHORT_URLS_ORDERABLE_FIELDS}

@@ -13,9 +13,9 @@ export const QrCodeSizeSettings: FC<QrCodeSizeSettingsProps> = ({ onChange, clas
   const { size, margin } = qrCodesSettings;
 
   return (
-    <SimpleCard title="Size" className={className} bodyClassName="flex flex-col gap-4">
+    <SimpleCard title="ขนาดและระยะขอบ" className={className} bodyClassName="flex flex-col gap-4">
       <LabelledInput
-        label="Default dimensions:"
+        label="ขนาดความกว้าง/สูงเริ่มต้น (px):"
         helpText={
           <>
             QR codes will be initially generated with{' '}
@@ -35,7 +35,7 @@ export const QrCodeSizeSettings: FC<QrCodeSizeSettingsProps> = ({ onChange, clas
       />
 
       <LabelledInput
-        label="Default margin:"
+        label="ระยะขอบเริ่มต้น (Margin):"
         helpText={
           <>
             QR codes will be initially generated with a <b data-testid="margin">{margin}px</b> margin.

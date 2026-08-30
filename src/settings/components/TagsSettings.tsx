@@ -19,7 +19,7 @@ export const TagsSettings: FC<TagsProps> = ({ onChange }) => {
   return (
     <SimpleCard title="Tags" className="card">
       <div className="flex flex-col gap-1.5">
-        <Label>Default ordering for tags list:</Label>
+        <Label>การเรียงลำดับเริ่มต้นสำหรับรายการแท็ก:</Label>
         <OrderingDropdown
           buttonClassName="w-full"
           items={TAGS_ORDERABLE_FIELDS}

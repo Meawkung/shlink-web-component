@@ -16,14 +16,14 @@ export const VisitsStatsOptions: FC<VisitsStatsOptionsProps> = ({ visitsDeletion
     <SimpleCard title={<span className="text-danger font-bold text-base">Danger zone</span>}>
       <SpaceBetweenContainer>
         <dl className="m-0 mr-3">
-          <dt>Delete visits.</dt>
+          <dt>ลบประวัติการเข้าชม.</dt>
           <dd className="m-0">
             This will delete <b>all</b> visits, not only the ones matching current filter.
           </dd>
         </dl>
         {!doubleConfirmed && (
           <Button variant="danger" solid className="whitespace-nowrap" onClick={setDoubleConfirmed}>
-            Delete visits
+            ลบประวัติการเข้าชม
           </Button>
         )}
         {doubleConfirmed && (
@@ -36,7 +36,7 @@ export const VisitsStatsOptions: FC<VisitsStatsOptionsProps> = ({ visitsDeletion
             // oxlint-disable-next-line jsx-a11y/no-autofocus
             autoFocus
           >
-            {!deleting && <>Click again to confirm</>}
+            {!deleting && <>คลิกอีกครั้งเพื่อยืนยันการลบ</>}
             {deleting && <>Deleting...</>}
           </Button>
         )}

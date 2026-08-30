@@ -55,23 +55,23 @@ export const AsideMenu: FC<AsideMenuProps> = ({ routePrefix, showOnMobile = fals
       <nav className="flex flex-col h-full">
         <AsideMenuItem to={buildPath('/overview')}>
           <FontAwesomeIcon icon={overviewIcon} />
-          Overview
+          ภาพรวม
         </AsideMenuItem>
         <AsideMenuItem to={buildPath('/list-short-urls/1')} active={pathname.match('/list-short-urls') !== null}>
           <FontAwesomeIcon icon={listIcon} />
-          List short URLs
+          รายการลิงก์ย่อ
         </AsideMenuItem>
         <AsideMenuItem to={buildPath('/create-short-url')}>
           <FontAwesomeIcon icon={createIcon} flip="horizontal" />
-          Create short URL
+          สร้างลิงก์ย่อ
         </AsideMenuItem>
         <AsideMenuItem to={buildPath('/manage-tags')}>
           <FontAwesomeIcon icon={tagsIcon} />
-          Manage tags
+          จัดการแท็ก
         </AsideMenuItem>
         <AsideMenuItem to={buildPath('/manage-domains')}>
           <FontAwesomeIcon icon={domainsIcon} />
-          Manage domains
+          จัดการโดเมน
         </AsideMenuItem>
       </nav>
     </aside>

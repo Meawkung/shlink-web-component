@@ -24,7 +24,7 @@ const FormGroup: FC<FormGroupProps> = ({ children, onChange, infoTitle, ...rest 
       </>
     }
     type="url"
-    placeholder="No redirect"
+    placeholder="ไม่มีการเปลี่ยนเส้นทาง"
   />
 );
 

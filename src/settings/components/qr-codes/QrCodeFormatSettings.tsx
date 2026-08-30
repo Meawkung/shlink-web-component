@@ -15,7 +15,7 @@ export const QrCodeFormatSettings: FC<QrCodeFormatSettingsProps> = ({ onChange }
   const { format, errorCorrection } = qrCodesSettings;
 
   return (
-    <SimpleCard title="Format" className="card" bodyClassName="flex flex-col gap-4">
+    <SimpleCard title="รูปแบบไฟล์เริ่มต้น (Format)" className="card" bodyClassName="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
         <QrFormatDropdown format={format} onChange={(format) => onChange({ ...qrCodesSettings, format })} />
         <Muted size="sm">

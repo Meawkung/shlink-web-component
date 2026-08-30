@@ -13,7 +13,7 @@ export const RealTimeUpdatesSettings = ({ toggleRealTimeUpdates, onIntervalChang
   const { enabled, interval } = useSetting('realTimeUpdates', { enabled: true });
 
   return (
-    <SimpleCard title="Real-time updates" className="h-full" bodyClassName="flex flex-col gap-y-4">
+    <SimpleCard title="การอัปเดตแบบเรียลไทม์" className="h-full" bodyClassName="flex flex-col gap-y-4">
       <LabelledToggle
         checked={enabled}
         onChange={toggleRealTimeUpdates}
@@ -23,7 +23,7 @@ export const RealTimeUpdatesSettings = ({ toggleRealTimeUpdates, onIntervalChang
           </>
         }
       >
-        Enable or disable real-time updates.
+        เปิดหรือปิดการอัปเดตข้อมูลแบบเรียลไทม์
       </LabelledToggle>
       <div>
         <LabelledInput

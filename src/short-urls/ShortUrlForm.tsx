@@ -2,7 +2,7 @@ import { Button, Checkbox, Input, Label, LabelledInput, SimpleCard } from '@shli
 import { clsx } from 'clsx';
 import { toDate } from 'date-fns';
 import type { FC, FormEvent } from 'react';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ShlinkCreateShortUrlData, ShlinkEditShortUrlData } from '../api-contract';
 import { isErrorAction } from '../api-contract/utils';
 import { DomainSelector } from '../domains/DomainSelector';
@@ -33,6 +33,15 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
   const [shortUrlData, setShortUrlData] = useState(initialState);
   const isCreation = isCreationData(shortUrlData);
 
+  useEffect(() => {
+    if (initialState.tags && initialState.tags.length > 0) {
+      setShortUrlData((prev) => {
+        const guaranteedTags = Array.from(new Set([...(initialState.tags ?? []), ...(prev.tags ?? [])]));
+        return { ...prev, tags: guaranteedTags };
+      });
+    }
+  }, [initialState.tags]);
+
   const reset = useCallback(() => setShortUrlData(initialState), [initialState]);
   const setResettableValue = useCallback((value: string, initialValue?: any) => {
     if (hasValue(value)) {
@@ -43,16 +52,25 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
     // value gets removed. Otherwise, set undefined so that it gets ignored.
     return hasValue(initialValue) ? null : undefined;
   }, []);
-  const changeTags = useCallback((tags: string[]) => setShortUrlData((prev) => ({ ...prev, tags })), []);
+  const changeTags = useCallback(
+    (tags: string[]) => {
+      // Locked default tag: Always retain initialState.tags (author tag)
+      const guaranteedTags = Array.from(new Set([...(initialState.tags ?? []), ...tags]));
+      setShortUrlData((prev) => ({ ...prev, tags: guaranteedTags }));
+    },
+    [initialState.tags],
+  );
 
   const submit = useCallback(
     async (e: FormEvent) => {
       e.preventDefault();
-      return onSave(shortUrlData)
+      const guaranteedTags = Array.from(new Set([...(initialState.tags ?? []), ...(shortUrlData.tags ?? [])]));
+      const finalData = { ...shortUrlData, tags: guaranteedTags };
+      return onSave(finalData)
         .then((result) => isCreation && !isErrorAction(result) && reset())
         .catch(() => {});
     },
-    [isCreation, onSave, reset, shortUrlData],
+    [initialState.tags, isCreation, onSave, reset, shortUrlData],
   );
 
   const basicComponents = useMemo(
@@ -61,7 +79,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
         <Input
           size="lg"
           type="url"
-          placeholder="URL to be shortened"
+          placeholder="ลิงก์ต้นทางที่ต้องการย่อ (เช่น https://...)"
           required
           value={shortUrlData.longUrl}
           onChange={(e) => setShortUrlData((prev) => ({ ...prev, longUrl: e.target.value }))}
@@ -71,7 +89,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
             <div className="w-full lg:w-1/2">
               <Input
                 size="lg"
-                placeholder="Custom slug"
+                placeholder="กำหนดชื่อย่อเอง (Custom slug)"
                 value={shortUrlData.customSlug ?? ''}
                 onChange={(e) => setShortUrlData((prev) => ({ ...prev, customSlug: e.target.value }))}
               />
@@ -82,7 +100,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
               tags={tagsList.tags}
               selectedTags={shortUrlData.tags ?? []}
               onChange={changeTags}
-              placeholder="Add tags to the URL"
+              placeholder="เพิ่มแท็กกำกับลิงก์"
             />
           </div>
         </div>
@@ -98,7 +116,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
         <>
           <div>
             <div className="w-full">
-              <SimpleCard title="Main options" className="card">
+              <SimpleCard title="ตัวเลือกหลัก" className="card">
                 {basicComponents}
               </SimpleCard>
             </div>
@@ -106,9 +124,9 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
 
           <div className="flex flex-col sm:flex-row gap-4">
             <div className="w-full sm:w-1/2">
-              <SimpleCard title="Customize the short URL" bodyClassName="flex flex-col gap-4" className="card h-full">
+              <SimpleCard title="ปรับแต่งลิงก์ย่อ" bodyClassName="flex flex-col gap-4" className="card h-full">
                 <Input
-                  placeholder="Title"
+                  placeholder="ชื่อกำกับลิงก์ (Title)"
                   value={shortUrlData.title ?? ''}
                   onChange={({ target }) =>
                     setShortUrlData((prev) => ({
@@ -122,7 +140,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
                     <div className="flex flex-col lg:flex-row gap-4">
                       <div className="lg:w-1/2">
                         <Input
-                          placeholder="Custom slug"
+                          placeholder="กำหนดชื่อย่อเอง (Custom slug)"
                           value={shortUrlData.customSlug ?? ''}
                           onChange={(e) => setShortUrlData((prev) => ({ ...prev, customSlug: e.target.value }))}
                           disabled={hasValue(shortUrlData.shortCodeLength)}
@@ -131,7 +149,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
                       <div className="lg:w-1/2">
                         <Input
                           type="number"
-                          placeholder="Short code length"
+                          placeholder="ความยาวรหัสย่อ"
                           value={shortUrlData.shortCodeLength ?? ''}
                           onChange={(e) => setShortUrlData((prev) => ({ ...prev, shortCodeLength: e.target.value }))}
                           min={4}
@@ -151,14 +169,14 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
 
             <div className="w-full sm:w-1/2">
               <SimpleCard
-                title="Limit access to the short URL"
+                title="จำกัดการเข้าถึงลิงก์"
                 className="card h-full"
                 bodyClassName="flex flex-col gap-y-4"
               >
                 <div className="flex flex-col lg:flex-row gap-4">
                   <div className="lg:w-1/2">
                     <LabelledDateInput
-                      label="Enabled since"
+                      label="เริ่มใช้งานได้ตั้งแต่"
                       withTime
                       maxDate={shortUrlData.validUntil ? toDate(shortUrlData.validUntil) : undefined}
                       value={shortUrlData.validSince ? toDate(shortUrlData.validSince) : null}
@@ -167,7 +185,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
                   </div>
                   <div className="lg:w-1/2">
                     <LabelledDateInput
-                      label="Enabled until"
+                      label="หมดอายุเมื่อ"
                       withTime
                       minDate={shortUrlData.validSince ? toDate(shortUrlData.validSince) : undefined}
                       value={shortUrlData.validUntil ? toDate(shortUrlData.validUntil) : null}
@@ -177,7 +195,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
                 </div>
 
                 <LabelledInput
-                  label="Maximum visits allowed:"
+                  label="จำนวนคลิกสูงสุดที่อนุญาต:"
                   type="number"
                   min={1}
                   placeholder="25..."
@@ -196,14 +214,14 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
           <div className="flex flex-col sm:flex-row gap-4">
             {isCreation && (
               <div className="w-full sm:w-1/2">
-                <SimpleCard title="Extra checks" className="h-full">
+                <SimpleCard title="การตรวจสอบเพิ่มเติม" className="h-full">
                   <p className="inline-flex items-center gap-x-2">
                     <Label className="inline-flex items-center gap-x-1.5">
                       <Checkbox
                         checked={shortUrlData.findIfExists}
                         onChange={(findIfExists) => setShortUrlData((prev) => ({ ...prev, findIfExists }))}
                       />
-                      Use existing URL if found
+                      ใช้ลิงก์เดิมหากมีอยู่ในระบบแล้ว
                     </Label>
                     <UseExistingIfFoundInfoIcon />
                   </p>
@@ -211,20 +229,20 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
               </div>
             )}
             <div className={clsx('w-full', { 'sm:w-1/2': isCreation })}>
-              <SimpleCard title="Configure behavior">
+              <SimpleCard title="การตั้งค่าพฤติกรรมลิงก์">
                 <ShortUrlFormCheckboxGroup
                   infoTooltip="This short URL will be included in the robots.txt for your Shlink instance, allowing web crawlers (like Google) to index it."
                   checked={shortUrlData.crawlable}
                   onChange={(crawlable) => setShortUrlData((prev) => ({ ...prev, crawlable }))}
                 >
-                  Make it crawlable
+                  อนุญาตให้ Bot ค้นหา (Crawlable)
                 </ShortUrlFormCheckboxGroup>
                 <ShortUrlFormCheckboxGroup
                   infoTooltip="When this short URL is visited, any query params appended to it will be forwarded to the long URL."
                   checked={shortUrlData.forwardQuery}
                   onChange={(forwardQuery) => setShortUrlData((prev) => ({ ...prev, forwardQuery }))}
                 >
-                  Forward query params on redirect
+                  ส่งต่อพารามิเตอร์ URL เมื่อเปลี่ยนเส้นทาง
                 </ShortUrlFormCheckboxGroup>
               </SimpleCard>
             </div>
@@ -234,7 +252,7 @@ export const ShortUrlForm: FC<ShortUrlFormConnectProps> = ({ basicMode = false, 
 
       <div className="text-center">
         <Button type="submit" inline solid disabled={saving || !shortUrlData.longUrl} className="max-md:w-full">
-          {saving ? 'Saving...' : 'Save'}
+          {saving ? 'กำลังบันทึก...' : 'บันทึก'}
         </Button>
       </div>
     </form>
