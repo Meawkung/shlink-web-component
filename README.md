@@ -1,19 +1,28 @@
-# Shlink web component
+# Shlink Web Component (Thai Edition 🇹🇭)
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/shlinkio/shlink-web-component/ci.yml?branch=main&logo=github&style=flat-square)](https://github.com/shlinkio/shlink-web-component/actions/workflows/ci.yml?query=workflow%3A%22Continuous+integration%22)
-[![Code Coverage](https://img.shields.io/codecov/c/gh/shlinkio/shlink-web-component/main?style=flat-square)](https://app.codecov.io/gh/shlinkio/shlink-web-component)
-[![GitHub release](https://img.shields.io/github/release/shlinkio/shlink-web-component.svg?style=flat-square)](https://github.com/shlinkio/shlink-web-component/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/shlinkio/shlink-web-component.svg?style=flat-square)](https://github.com/shlinkio/shlink-web-component/blob/main/LICENSE)
-[![Paypal Donate](https://img.shields.io/badge/Donate-paypal-blue.svg?style=flat-square&logo=paypal&colorA=cccccc)](https://slnk.to/donate)
+> A customized, fully Thai-localized React component library for [Shlink](https://shlink.io), maintained by [@Meawkung](https://github.com/Meawkung).
 
-Minimal UI to interact with Shlink on React applications.
+---
 
-> **Note**
-> This component was originally part of [shlink-web-client](https://github.com/shlinkio/shlink-web-client), and it was extracted so that it could be used in other React-based apps
+## ✨ Features in this Custom Fork
+
+1. **🇹🇭 100% Thai Localization (ภาษาไทยเต็มรูปแบบ)**
+   - แปลส่วนประกอบ UI ทั้งหมด: เมนูนำทาง, ตารางลิงก์ย่อ, กราฟสถิติ (ตามเวลา/อุปกรณ์/สถานที่), หน้ารายละเอียด, โมดอล QR Code, การจัดการแท็ก และการจัดการโดเมน
+
+2. **🏷️ Locked & Fallback Author Tags**
+   - รองรับการดึงและล็อคแท็กผู้สร้าง (`author tag`) อัตโนมัติ ป้องกันการลบแท็กชื่อผู้สร้างออกจากฟอร์ม
+   - มี Fail-safe Interceptor ที่ระดับ Redux Thunk action (`createShortUrlThunk`) เพื่อรับประกันการแนบแท็กผู้สร้าง 100%
+
+3. **⚙️ Enhanced Settings**
+   - รองรับการตั้งค่า Default Tags ในหน้า Settings ของฟอร์มสร้างลิงก์ย่อ
+
+---
 
 ### Installation
 
-    npm install @shlinkio/shlink-web-component
+```bash
+npm install @shlinkio/shlink-web-component
+```
 
 ### Basic usage
 
